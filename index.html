@@ -15,19 +15,31 @@
 
   <!-- ==================== 1. หน้าเครื่องมือสร้างเดโม่ (BUILDER MODE) ==================== -->
   <div id="builder-view" class="max-w-4xl mx-auto px-4 pt-6 sm:pt-10">
+    <!-- แถบแจ้งเตือนเมื่อรับงานมาจาก Lead Hunter อัตโนมัติ -->
+    <div id="auto-import-alert" class="hidden mb-4 p-4 rounded-2xl bg-emerald-600 text-white flex items-center justify-between shadow-lg">
+      <div class="text-xs sm:text-sm font-semibold">
+        ⚡ รับข้อมูลร้านเป้าหมายจาก Lead Hunter เรียบร้อย! (เติมชื่อร้านและโทนสีให้แล้ว แค่อัปโหลดรูปสินค้าแล้วกดเสกเดโม่ได้เลย)
+      </div>
+      <button onclick="document.getElementById('auto-import-alert').classList.add('hidden')" class="text-white/80 hover:text-white font-bold ml-3">✕</button>
+    </div>
+
     <div class="bg-[#18181B] text-white rounded-3xl p-6 sm:p-8 mb-6 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div>
-        <span class="px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-300 text-xs font-bold">AGENCY TOOL • 1-MINUTE DEMO GENERATOR</span>
+        <span class="px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-300 text-xs font-bold">STEP 2: DEMO GENERATOR</span>
         <h1 class="text-2xl sm:text-3xl font-bold mt-2">ตัวเสกเว็บเดโม่ด่วนใน 1 นาที</h1>
-        <p class="text-xs sm:text-sm text-gray-300 mt-1">กรอกข้อมูลร้านเป้าหมาย อัปโหลดรูปสินค้าจากเครื่อง แล้วกดสร้างลิงก์หรือแคปหน้าจอส่งขายได้ทันที</p>
+        <p class="text-xs sm:text-sm text-gray-300 mt-1">รับข้อมูลจาก Lead Hunter อัตโนมัติ อัปโหลดรูปสินค้าจากเครื่อง แล้วกดสร้างลิงก์ส่งขายได้ทันที</p>
       </div>
-      <button onclick="fillSampleData()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold border border-white/15 shrink-0">
-        โหลดตัวอย่างร้านเค้ก (ทดสอบ)
-      </button>
+      <div class="flex flex-wrap gap-2 shrink-0">
+        <a href="https://dear424.github.io/lead-hunter/" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold border border-white/15">
+          ← กลับหน้า Lead Hunter
+        </a>
+        <button onclick="fillSampleData()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold">
+          โหลดตัวอย่างทดสอบ
+        </button>
+      </div>
     </div>
 
     <form id="demo-form" onsubmit="generateDemo(event)" class="space-y-6">
-      <!-- ข้อมูลร้าน & ธีมสี -->
       <div class="bg-white p-6 rounded-3xl border border-gray-200 card-shadow space-y-4">
         <h2 class="font-bold text-base sm:text-lg text-gray-900 border-b pb-2.5">1. ข้อมูลร้านค้าเป้าหมาย & สีธีมแบรนด์</h2>
         
@@ -37,7 +49,7 @@
             <input type="text" id="in-shop-name" required placeholder="เช่น ร้านเค้กโฮมเมดแม่นิดา" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-black" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-gray-700 mb-1">ชื่อแอคเคาท์ IG / LINE *</label>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">ชื่อแอคเคาท์ IG / TikTok *</label>
             <input type="text" id="in-shop-handle" required placeholder="เช่น IG: @nida_bakery" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-black" />
           </div>
         </div>
@@ -61,33 +73,27 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
           <div>
             <label class="block text-xs font-semibold text-gray-700 mb-1">รูปโลโก้ร้าน (อัปโหลดจากเครื่อง หรือใส่ URL)</label>
-            <input type="file" accept="image/*" onchange="handleFileUpload(this, 'in-logo-url')" class="text-xs mb-1.5 block w-full text-gray-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-gray-100 file:text-gray-700 hover:file:bg-gray-200" />
+            <input type="file" accept="image/*" onchange="handleFileUpload(this, 'in-logo-url')" class="text-xs mb-1.5 block w-full text-gray-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-gray-100 file:text-gray-700" />
             <input type="text" id="in-logo-url" placeholder="หรือวางลิงก์รูปภาพ https://..." class="w-full px-3 py-2 rounded-xl border border-gray-200 bg-gray-50 text-xs" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-gray-700 mb-1">รูปรีวิวลูกค้า / ภาพเด่นหน้าร้าน (Hero Image)</label>
-            <input type="file" accept="image/*" onchange="handleFileUpload(this, 'in-hero-url')" class="text-xs mb-1.5 block w-full text-gray-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-gray-100 file:text-gray-700 hover:file:bg-gray-200" />
+            <label class="block text-xs font-semibold text-gray-700 mb-1">รูปรีวิวลูกค้า / ภาพเด่นหน้าร้าน</label>
+            <input type="file" accept="image/*" onchange="handleFileUpload(this, 'in-hero-url')" class="text-xs mb-1.5 block w-full text-gray-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-gray-100 file:text-gray-700" />
             <input type="text" id="in-hero-url" placeholder="หรือวางลิงก์รูปภาพ https://..." class="w-full px-3 py-2 rounded-xl border border-gray-200 bg-gray-50 text-xs" />
           </div>
         </div>
       </div>
 
-      <!-- รายการสินค้า / แพ็กเกจ (4 รายการ) -->
       <div class="bg-white p-6 rounded-3xl border border-gray-200 card-shadow space-y-4">
         <div class="flex items-center justify-between border-b pb-2.5">
           <h2 class="font-bold text-base sm:text-lg text-gray-900">2. รายการสินค้า / แบบสั่งทำ (กรอกได้สูงสุด 4 แบบ)</h2>
-          <span class="text-xs text-gray-500">เซฟรูปจาก IG ร้านมาอัปโหลดได้เลย</span>
+          <span class="text-xs text-gray-500">อัปโหลดรูปจากเครื่องได้เลย</span>
         </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="product-inputs">
-          <!-- สร้างช่องกรอก 4 ชิ้นด้วย JS -->
-        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="product-inputs"></div>
       </div>
 
-      <!-- ออปชันเสริม / ดีเทลตกแต่ง -->
       <div class="bg-white p-6 rounded-3xl border border-gray-200 card-shadow space-y-3">
         <h2 class="font-bold text-base sm:text-lg text-gray-900 border-b pb-2.5">3. ออปชันเสริม / ตัวเลือกปรับแต่ง (คั่นด้วยเครื่องหมายจุลภาค , )</h2>
-        <p class="text-xs text-gray-500">พิมพ์รายการเสริมและราคา เช่น: เพิ่มการ์ดอวยพร +20, เปลี่ยนสีริบบิ้น +30, เพิ่มท็อปปิ้งพิเศษ +50</p>
         <input type="text" id="in-addons" value="เพิ่มการ์ดอวยพรเขียนมือ +20, เปลี่ยนโทนสีพิเศษ +30, แพ็กเกจของขวัญพรีเมียม +50" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-black" />
       </div>
 
@@ -97,31 +103,22 @@
     </form>
   </div>
 
-  <!-- ==================== 2. หน้าเว็บเดโม่ที่เสกเสร็จแล้ว (GENERATED STOREFRONT) ==================== -->
+  <!-- ==================== 2. หน้าเว็บเดโม่ที่เสกเสร็จแล้ว ==================== -->
   <div id="storefront-view" class="hidden">
-    <!-- แถบเครื่องมือ Agency ด้านบน (สำหรับคุณกดก๊อปปี้ลิงก์/สคริปต์) -->
     <div class="bg-zinc-900 text-white px-4 py-2.5 text-xs flex flex-wrap items-center justify-between gap-2 sticky top-0 z-50 border-b border-zinc-700">
       <div class="flex items-center gap-2">
         <span class="px-2 py-0.5 rounded bg-amber-400 text-black font-bold text-[10px]">PREVIEW MODE</span>
         <span class="text-gray-300 hidden sm:inline">แคปหน้าจอส่งให้ร้านดูก่อน แล้วค่อยส่งลิงก์เมื่อเขาสนใจ</span>
       </div>
       <div class="flex items-center gap-2">
-        <button onclick="copyPitchScript()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition">
-          คัดลอกข้อความทักแชท
-        </button>
-        <button onclick="copyShareUrl()" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white font-semibold transition">
-          คัดลอกลิงก์เว็บนี้
-        </button>
-        <button onclick="backToBuilder()" class="px-3 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-red-200 font-semibold transition">
-          สร้างร้านใหม่
-        </button>
+        <button onclick="copyPitchScript()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold">คัดลอกข้อความทักแชท</button>
+        <button onclick="copyShareUrl()" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white font-semibold">คัดลอกลิงก์เว็บนี้</button>
+        <button onclick="backToBuilder()" class="px-3 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-red-200 font-semibold">สร้างร้านใหม่</button>
       </div>
     </div>
 
-    <!-- Banner สถานะร้าน -->
     <div id="sf-banner" class="text-white text-center py-2.5 px-4 text-xs sm:text-sm font-medium"></div>
 
-    <!-- Navbar ร้าน -->
     <nav class="bg-white/95 backdrop-blur-md border-b border-gray-200">
       <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between">
         <div class="flex items-center gap-3">
@@ -131,33 +128,28 @@
             <p id="sf-shop-handle" class="text-xs font-medium opacity-75">@handle</p>
           </div>
         </div>
-        <div class="flex items-center gap-2">
-          <a href="#sf-queue" class="text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-full bg-gray-100 hover:bg-gray-200 transition">เช็กคิวงาน</a>
-          <button onclick="toggleSfLang()" class="px-3 py-1.5 rounded-full text-xs font-bold text-white" id="sf-lang-btn">TH / EN</button>
-        </div>
+        <a href="#sf-queue" class="text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-full bg-gray-100 hover:bg-gray-200">เช็กคิวงาน</a>
       </div>
     </nav>
 
-    <!-- Hero ร้าน -->
     <header class="max-w-6xl mx-auto px-4 pt-6 pb-4">
       <div class="bg-white rounded-3xl p-6 sm:p-10 card-shadow border border-gray-100 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-6 space-y-4">
           <span id="sf-badge" class="inline-block px-3 py-1 rounded-full text-xs font-semibold">100% Handcrafted • Made to Order</span>
-          <h2 id="sf-hero-title" class="text-2xl sm:text-4xl font-bold leading-snug">สั่งทำพิเศษและจองคิวออนไลน์</h2>
+          <h2 class="text-2xl sm:text-4xl font-bold leading-snug">สั่งทำพิเศษและจองคิวออนไลน์</h2>
           <p id="sf-tagline" class="text-sm sm:text-base text-gray-600 leading-relaxed"></p>
           <div class="flex flex-wrap gap-2.5 pt-2">
-            <a href="#sf-customizer" id="sf-cta-btn" class="px-6 py-3.5 rounded-2xl text-white text-sm font-semibold shadow-md transition">เลือกแบบและจองคิวทันที</a>
-            <a href="#sf-queue" class="px-5 py-3.5 rounded-2xl bg-gray-100 text-gray-800 text-sm font-semibold hover:bg-gray-200 transition">ตรวจสอบสถานะคิว</a>
+            <a href="#sf-customizer" id="sf-cta-btn" class="px-6 py-3.5 rounded-2xl text-white text-sm font-semibold shadow-md">เลือกแบบและจองคิวทันที</a>
+            <a href="#sf-queue" class="px-5 py-3.5 rounded-2xl bg-gray-100 text-gray-800 text-sm font-semibold">ตรวจสอบสถานะคิว</a>
           </div>
         </div>
         <div class="lg:col-span-6 grid grid-cols-2 gap-3">
-          <img id="sf-hero-img" src="" alt="Hero" class="rounded-2xl w-full h-56 sm:h-64 object-cover border border-gray-200" />
-          <img id="sf-hero-img-2" src="" alt="Work" class="rounded-2xl w-full h-56 sm:h-64 object-cover border border-gray-200 mt-4" />
+          <img id="sf-hero-img" src="" class="rounded-2xl w-full h-56 sm:h-64 object-cover border border-gray-200" />
+          <img id="sf-hero-img-2" src="" class="rounded-2xl w-full h-56 sm:h-64 object-cover border border-gray-200 mt-4" />
         </div>
       </div>
     </header>
 
-    <!-- ส่วนเลือกสินค้า & จองคิว -->
     <main id="sf-customizer" class="max-w-6xl mx-auto px-4 py-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-7 space-y-5">
@@ -165,26 +157,22 @@
             <h3 class="font-bold text-base mb-3">1. เลือกรูปแบบสินค้า / แพ็กเกจ</h3>
             <div id="sf-products-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
           </div>
-
           <div class="bg-white p-5 sm:p-6 rounded-3xl border border-gray-100 card-shadow">
             <h3 class="font-bold text-base mb-3">2. เลือกดีเทล / ออปชันตกแต่งเพิ่มเติม</h3>
             <div id="sf-addons-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
           </div>
-
           <div class="bg-white p-5 sm:p-6 rounded-3xl border border-gray-100 card-shadow">
-            <h3 class="font-bold text-base mb-2">3. รีเควสปรับแต่งเพิ่มเติม (สี / ข้อความ / รายละเอียดพิเศษ)</h3>
+            <h3 class="font-bold text-base mb-2">3. รีเควสปรับแต่งเพิ่มเติม</h3>
             <textarea id="sf-note" rows="2" placeholder="พิมพ์รายละเอียดที่ต้องการปรับแต่งเพิ่มเติมตรงนี้..." class="w-full p-3 rounded-xl border border-gray-300 bg-gray-50 text-xs sm:text-sm"></textarea>
           </div>
         </div>
 
-        <!-- สรุปออเดอร์ -->
         <div class="lg:col-span-5">
           <div class="bg-white p-6 rounded-3xl border border-gray-100 card-shadow sticky top-16 space-y-4">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold uppercase text-gray-500">สรุปรายการสั่งจอง</span>
               <span id="sf-stock-badge" class="px-2.5 py-1 rounded-full text-xs font-semibold"></span>
             </div>
-
             <div class="flex gap-3.5 items-center bg-gray-50 p-3 rounded-2xl border border-gray-200">
               <img id="sf-sum-img" src="" class="w-20 h-20 rounded-xl object-cover shrink-0" />
               <div>
@@ -192,27 +180,21 @@
                 <p id="sf-sum-addons" class="text-xs text-gray-500 mt-1">ไม่มีออปชันเสริม</p>
               </div>
             </div>
-
             <div class="flex justify-between items-baseline border-t border-b border-gray-100 py-3">
               <span class="font-bold text-sm">ยอดประเมินรวม:</span>
               <span id="sf-sum-price" class="font-bold text-2xl">฿0</span>
             </div>
-
             <div class="space-y-2 bg-gray-50 p-3.5 rounded-2xl border border-gray-200">
               <input type="text" id="sf-cust-name" placeholder="ชื่อ-นามสกุล / ชื่อ IG หรือ LINE *" class="w-full px-3 py-2 rounded-xl border border-gray-300 bg-white text-xs" />
               <input type="tel" id="sf-cust-phone" placeholder="เบอร์โทรศัพท์ติดต่อ *" class="w-full px-3 py-2 rounded-xl border border-gray-300 bg-white text-xs" />
               <textarea id="sf-cust-addr" rows="2" placeholder="ที่อยู่จัดส่งพัสดุ *" class="w-full px-3 py-2 rounded-xl border border-gray-300 bg-white text-xs"></textarea>
             </div>
-
-            <button onclick="sfSubmitOrder()" id="sf-order-btn" class="w-full py-3.5 rounded-2xl text-white font-semibold text-sm shadow-md transition">
-              ยืนยันออเดอร์และรับรหัสคิว
-            </button>
+            <button onclick="sfSubmitOrder()" id="sf-order-btn" class="w-full py-3.5 rounded-2xl text-white font-semibold text-sm shadow-md">ยืนยันออเดอร์และรับรหัสคิว</button>
           </div>
         </div>
       </div>
     </main>
 
-    <!-- เช็กคิวงาน -->
     <section id="sf-queue" class="max-w-6xl mx-auto px-4 py-6">
       <div class="bg-white rounded-3xl p-6 sm:p-8 border border-gray-100 card-shadow max-w-2xl mx-auto">
         <h3 class="text-xl font-bold text-center mb-1">ตรวจสอบลำดับคิวและสถานะออเดอร์</h3>
@@ -225,13 +207,11 @@
       </div>
     </section>
 
-    <!-- ปุ่มเปิดหลังบ้านร้านค้า -->
     <button onclick="document.getElementById('sf-admin-modal').classList.toggle('hidden')" class="fixed bottom-4 right-4 z-40 px-4 py-3 rounded-full bg-zinc-900 text-white text-xs font-semibold shadow-2xl flex items-center gap-2 border border-amber-400">
       <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
       <span>[ตัวอย่าง] หลังบ้านเจ้าของร้าน (ลูกค้าไม่เห็นปุ่มนี้)</span>
     </button>
 
-    <!-- Modal หลังบ้าน -->
     <div id="sf-admin-modal" class="fixed inset-0 z-50 hidden bg-black/60 flex justify-end">
       <div class="bg-gray-50 w-full max-w-xl h-full overflow-y-auto p-5 space-y-5 shadow-2xl">
         <div class="flex items-center justify-between border-b pb-3">
@@ -241,22 +221,11 @@
           </div>
           <button onclick="document.getElementById('sf-admin-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-gray-200 font-bold">✕</button>
         </div>
-
         <div class="grid grid-cols-3 gap-2.5">
-          <div class="bg-white p-3 rounded-xl border">
-            <div class="text-[11px] text-gray-500">คิวทั้งหมด</div>
-            <div class="text-xl font-bold" id="sf-kpi-total">0</div>
-          </div>
-          <div class="bg-white p-3 rounded-xl border">
-            <div class="text-[11px] text-gray-500">โควตารอบนี้</div>
-            <div class="text-xl font-bold" id="sf-kpi-quota">0 / 5</div>
-          </div>
-          <div class="bg-white p-3 rounded-xl border flex flex-col justify-between">
-            <div class="text-[11px] text-gray-500">สถานะรับงาน</div>
-            <button onclick="sfTogglePreorder()" id="sf-admin-pre-btn" class="text-xs font-bold py-1 px-2 rounded bg-emerald-100 text-emerald-800">เปิดรับคิว</button>
-          </div>
+          <div class="bg-white p-3 rounded-xl border"><div class="text-[11px] text-gray-500">คิวทั้งหมด</div><div class="text-xl font-bold" id="sf-kpi-total">0</div></div>
+          <div class="bg-white p-3 rounded-xl border"><div class="text-[11px] text-gray-500">โควตารอบนี้</div><div class="text-xl font-bold" id="sf-kpi-quota">0 / 5</div></div>
+          <div class="bg-white p-3 rounded-xl border flex flex-col justify-between"><div class="text-[11px] text-gray-500">สถานะรับงาน</div><button onclick="sfTogglePreorder()" class="text-xs font-bold py-1 px-2 rounded bg-emerald-100 text-emerald-800">เปิดรับคิว</button></div>
         </div>
-
         <div class="bg-white p-4 rounded-2xl border space-y-2.5">
           <h5 class="font-bold text-sm">ตารางจัดคิวอัตโนมัติ (ใครสั่งก่อนได้คิวก่อน)</h5>
           <div id="sf-admin-q-list" class="space-y-2.5"></div>
@@ -267,13 +236,12 @@
 
   <script>
     const themes = {
-      forest: { primary: '#1B3022', accent: '#2D4A36', soft: '#E8EFEA', text: '#1B3022' },
-      rose: { primary: '#881337', accent: '#BE123C', soft: '#FFE4E6', text: '#881337' },
-      terracotta: { primary: '#7C2D12', accent: '#9A3412', soft: '#FFEDD5', text: '#7C2D12' },
-      noir: { primary: '#18181B', accent: '#3F3F46', soft: '#F4F4F5', text: '#18181B' }
+      forest: { primary: '#1B3022', accent: '#2D4A36', soft: '#E8EFEA' },
+      rose: { primary: '#881337', accent: '#BE123C', soft: '#FFE4E6' },
+      terracotta: { primary: '#7C2D12', accent: '#9A3412', soft: '#FFEDD5' },
+      noir: { primary: '#18181B', accent: '#3F3F46', soft: '#F4F4F5' }
     };
 
-    // สร้างช่องกรอกสินค้า 4 ชิ้นในหน้า Builder
     const prodContainer = document.getElementById('product-inputs');
     for (let i = 1; i <= 4; i++) {
       prodContainer.innerHTML += `
@@ -292,7 +260,6 @@
       `;
     }
 
-    // แปลงรูปที่อัปโหลดจากเครื่องเป็น DataURL (ย่อขนาดอัตโนมัติให้ลื่นและไม่กินแรม)
     function handleFileUpload(input, targetId) {
       const file = input.files[0];
       if (!file) return;
@@ -301,8 +268,7 @@
         const img = new Image();
         img.onload = function() {
           const canvas = document.createElement('canvas');
-          const maxW = 500;
-          const scale = Math.min(1, maxW / img.width);
+          const scale = Math.min(1, 500 / img.width);
           canvas.width = img.width * scale;
           canvas.height = img.height * scale;
           canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
@@ -320,7 +286,6 @@
       document.getElementById('in-theme').value = 'rose';
       document.getElementById('in-logo-url').value = 'https://placehold.co/200x200/881337/FFFFFF?text=CAKE';
       document.getElementById('in-hero-url').value = 'https://placehold.co/600x600/FFE4E6/881337?text=Custom+Cake';
-
       const samples = [
         { name: 'เค้กมินิมอล 1 ปอนด์', price: 690, ready: true, img: 'https://placehold.co/400x400/FFE4E6/881337?text=Minimal+Cake' },
         { name: 'เค้กปั้นน้ำตาล 3D', price: 1290, ready: false, img: 'https://placehold.co/400x400/FCE7F3/9D174D?text=3D+Custom+Cake' },
@@ -340,7 +305,6 @@
     let sfSelectedAddons = new Set();
     let sfPreorderOpen = true;
     let sfMaxQuota = 5;
-    let sfLang = 'th';
     let sfQueues = [];
 
     function generateDemo(e) {
@@ -353,16 +317,12 @@
         const img = document.getElementById(`p-img-${i}`).value.trim() || `https://placehold.co/400x400/E5E7EB/374151?text=Item+${i}`;
         if (name) products.push({ name, price, ready, img });
       }
-      if (!products.length) {
-        products.push({ name: 'รุ่นมาตรฐาน (Standard)', price: 890, ready: true, img: 'https://placehold.co/400x400/E5E7EB/374151?text=Product' });
-      }
+      if (!products.length) products.push({ name: 'รุ่นมาตรฐาน (Standard)', price: 890, ready: true, img: 'https://placehold.co/400x400/E5E7EB/374151?text=Product' });
 
       const rawAddons = document.getElementById('in-addons').value.split(',').map(s => s.trim()).filter(Boolean);
       const parsedAddons = rawAddons.map((str, idx) => {
         const match = str.match(/\+(\d+)/);
-        const price = match ? parseInt(match[1]) : 20;
-        const label = str.replace(/\+\d+/, '').trim();
-        return { id: `ad-${idx}`, label, price };
+        return { id: `ad-${idx}`, label: str.replace(/\+\d+/, '').trim(), price: match ? parseInt(match[1]) : 20 };
       });
 
       currentConfig = {
@@ -376,13 +336,9 @@
         addons: parsedAddons
       };
 
-      // ฝังข้อมูลลง URL เฉพาะกรณีไม่ได้ใช้อัปโหลดไฟล์รูปขนาดใหญ่เกิน URL
       try {
         const jsonStr = JSON.stringify(currentConfig);
-        if (jsonStr.length < 6000) {
-          const encoded = btoa(encodeURIComponent(jsonStr));
-          window.history.replaceState(null, '', `?data=${encoded}`);
-        }
+        if (jsonStr.length < 6000) window.history.replaceState(null, '', `?data=${btoa(encodeURIComponent(jsonStr))}`);
       } catch (err) {}
 
       launchStorefront();
@@ -402,7 +358,6 @@
       document.getElementById('sf-hero-img').src = currentConfig.heroImg;
       document.getElementById('sf-hero-img-2').src = currentConfig.products[0].img;
 
-      document.getElementById('sf-lang-btn').style.backgroundColor = t.primary;
       document.getElementById('sf-cta-btn').style.backgroundColor = t.primary;
       document.getElementById('sf-order-btn').style.backgroundColor = t.primary;
       document.getElementById('sf-q-btn').style.backgroundColor = t.primary;
@@ -413,7 +368,6 @@
         { id: 'ORD-001', customer: 'คุณลูกค้ารอบแรก', item: currentConfig.products[0].name, step: 2, type: 'พรีออเดอร์' },
         { id: 'ORD-002', customer: 'คุณพลอย (กทม.)', item: currentConfig.products[currentConfig.products.length - 1].name, step: 3, type: 'พรีออเดอร์' }
       ];
-
       sfSelectedProd = 0;
       sfSelectedAddons.clear();
       renderStorefront();
@@ -427,21 +381,17 @@
         ? `เปิดรับจองคิวรอบใหม่ (ว่างอีก ${Math.max(0, sfMaxQuota - sfQueues.length)} คิว) • เลือกแบบและสั่งจองได้เลยค่ะ`
         : 'ปิดรับคิวพรีชั่วคราว (คิวรอบนี้เต็มแล้ว) • สามารถสั่งเฉพาะสินค้าพร้อมส่งได้ด้านล่างค่ะ';
 
-      // Products Grid
       document.getElementById('sf-products-grid').innerHTML = currentConfig.products.map((p, idx) => `
-        <button onclick="sfSelectProd(${idx})" style="${sfSelectedProd === idx ? `border-color:${t.primary}; background:${t.soft}` : ''}" class="p-3 rounded-2xl border border-gray-200 text-left flex gap-3 items-center transition">
+        <button onclick="sfSelectProd(${idx})" style="${sfSelectedProd === idx ? `border-color:${t.primary}; background:${t.soft}` : ''}" class="p-3 rounded-2xl border border-gray-200 text-left flex gap-3 items-center">
           <img src="${p.img}" class="w-16 h-16 rounded-xl object-cover shrink-0 border" />
           <div class="min-w-0">
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${p.ready ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
-              ${p.ready ? 'พร้อมส่ง' : 'งานคิวพรี'}
-            </span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${p.ready ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${p.ready ? 'พร้อมส่ง' : 'งานคิวพรี'}</span>
             <div class="font-bold text-xs sm:text-sm text-gray-900 truncate mt-1">${p.name}</div>
             <div class="text-xs font-bold mt-0.5" style="color:${t.primary}">฿${p.price.toLocaleString()}</div>
           </div>
         </button>
       `).join('');
 
-      // Addons Grid
       document.getElementById('sf-addons-grid').innerHTML = currentConfig.addons.map(a => {
         const checked = sfSelectedAddons.has(a.id);
         return `
@@ -452,13 +402,9 @@
         `;
       }).join('');
 
-      // Summary
       const prod = currentConfig.products[sfSelectedProd];
-      let addonSum = 0;
-      let addonLabels = [];
-      currentConfig.addons.forEach(a => {
-        if (sfSelectedAddons.has(a.id)) { addonSum += a.price; addonLabels.push(a.label); }
-      });
+      let addonSum = 0, addonLabels = [];
+      currentConfig.addons.forEach(a => { if (sfSelectedAddons.has(a.id)) { addonSum += a.price; addonLabels.push(a.label); } });
 
       document.getElementById('sf-sum-img').src = prod.img;
       document.getElementById('sf-sum-title').innerText = prod.name;
@@ -470,19 +416,14 @@
       badge.className = `px-2.5 py-1 rounded-full text-xs font-semibold ${prod.ready ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`;
       badge.innerText = prod.ready ? 'พร้อมส่งทันที' : 'เปิดจองคิวรอบนี้';
 
-      // Admin KPI & List
       document.getElementById('sf-kpi-total').innerText = `${sfQueues.length} คิว`;
       document.getElementById('sf-kpi-quota').innerText = `${sfQueues.length} / ${sfMaxQuota}`;
       document.getElementById('sf-admin-q-list').innerHTML = sfQueues.map((q, i) => `
         <div class="p-3 rounded-xl border bg-gray-50 flex items-center justify-between text-xs">
-          <div>
-            <span class="font-bold">#${i + 1} ${q.id}</span> • ${q.customer}
-            <div class="text-gray-600 mt-0.5">${q.item}</div>
-          </div>
+          <div><span class="font-bold">#${i + 1} ${q.id}</span> • ${q.customer}<div class="text-gray-600 mt-0.5">${q.item}</div></div>
           <span class="px-2 py-1 rounded bg-white border font-semibold">ขั้นที่ ${q.step}/4</span>
         </div>
       `).join('');
-
       sfCheckQueue();
     }
 
@@ -509,10 +450,7 @@
       const q = sfQueues[idx];
       box.innerHTML = `
         <div class="p-4 rounded-2xl bg-gray-50 border border-gray-200 text-xs space-y-2">
-          <div class="flex justify-between font-bold">
-            <span>คิวลำดับที่ #${idx + 1} (${q.id})</span>
-            <span>${q.customer}</span>
-          </div>
+          <div class="flex justify-between font-bold"><span>คิวลำดับที่ #${idx + 1} (${q.id})</span><span>${q.customer}</span></div>
           <div class="text-gray-700">รายการ: ${q.item}</div>
           <div class="grid grid-cols-4 gap-1.5 pt-1 text-center font-semibold">
             <div class="p-1.5 rounded bg-zinc-800 text-white">1. รับคิว</div>
@@ -525,9 +463,9 @@
     }
 
     function copyPitchScript() {
-      const text = `สวัสดีครับพี่แอดมินร้าน ${currentConfig.shopName} 🙏 พอดีเห็นคิวร้านพี่แน่นมาก ผมเลยลองออกแบบระบบหน้าร้าน + ระบบจัดคิวอัตโนมัติของร้านพี่ไว้ให้ดูเป็นตัวอย่างครับ (ส่งเป็นรูปให้ดูก่อนจะได้ไม่ต้องกดลิงก์แปลกๆ ครับ) ถ้าพี่สนใจลองกดเล่นตัวเว็บจริง ทักบอกได้เลยนะครับ เดี๋ยวผมส่งลิงก์ให้ลองกดดูครับ 😊`;
+      const text = `สวัสดีครับพี่แอดมินร้าน ${currentConfig.shopName} 🙏 พอดีเห็นคิวร้านพี่แน่นมาก ผมเลยลองออกแบบตัวอย่าง "หน้าร้าน + ระบบจัดคิวอัตโนมัติ" ของร้านพี่ไว้ให้ดูเป็นตัวอย่างครับ (ส่งเป็นรูปให้ดูก่อนจะได้ไม่ต้องกดลิงก์แปลกๆ ครับ) ถ้าพี่สนใจอยากลองกดเล่นตัวเว็บจริง ทักบอกได้เลยนะครับ เดี๋ยวผมส่งลิงก์ให้ลองกดดูครับ 😊`;
       navigator.clipboard.writeText(text);
-      alert('คัดลอกข้อความทักแชทเรียบร้อย! (อย่าลืมแคปหน้าจอเว็บนี้ส่งแนบไปพร้อมข้อความนะครับ)');
+      alert('คัดลอกข้อความทักแชทเรียบร้อย! ส่งพร้อมรูปแคปหน้าจอได้เลยครับ');
     }
 
     function copyShareUrl() {
@@ -541,15 +479,19 @@
       document.getElementById('builder-view').classList.remove('hidden');
     }
 
-    // โหลดข้อมูลอัตโนมัติหากเปิดผ่านลิงก์ที่มี ?data=...
+    // รับข้อมูลที่ส่งข้ามมาจาก Lead Hunter หรือเปิดจากลิงก์แชร์
     window.addEventListener('DOMContentLoaded', () => {
       const params = new URLSearchParams(window.location.search);
       const dataParam = params.get('data');
       if (dataParam) {
-        try {
-          currentConfig = JSON.parse(decodeURIComponent(atob(dataParam)));
-          launchStorefront();
-        } catch (e) {}
+        try { currentConfig = JSON.parse(decodeURIComponent(atob(dataParam))); launchStorefront(); return; } catch (e) {}
+      }
+      if (params.get('prefill_name')) {
+        document.getElementById('in-shop-name').value = params.get('prefill_name');
+        document.getElementById('in-shop-handle').value = params.get('prefill_handle') || '';
+        document.getElementById('in-tagline').value = params.get('prefill_tagline') || '';
+        document.getElementById('in-theme').value = params.get('prefill_theme') || 'forest';
+        document.getElementById('auto-import-alert').classList.remove('hidden');
       }
     });
   </script>
